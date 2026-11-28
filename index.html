@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice session · Pitch trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div class="theme-bar" aria-label="Colour theme">
+      <button type="button" data-theme-set="light">Light</button>
+      <button type="button" data-theme-set="dark">Dark</button>
+      <button type="button" data-theme-set="">Auto</button>
+    </div>
+    <h1>Practice session: 30 minutes</h1>
+    <p class="sub">A timed block routine with metronome and clean-rep tempo tracking — then jump to the <a href="#pitch">Pitch trainer ↓</a> for ear work.</p>
+    <div class="panels">
+      <div class="panel" aria-labelledby="timer-h">
+        <h2 id="timer-h">Block timer</h2>
+        <div id="eBlockLabel">Block 1 of 6</div>
+        <div id="eCount" class="big" aria-live="polite">04:00</div>
+        <div id="eProg" class="prog" aria-hidden="true"></div>
+        <div class="row">
+          <button type="button" class="btn" id="eStart">Start</button>
+          <button type="button" class="btn ghost" id="eNext">Next block</button>
+          <button type="button" class="btn ghost" id="eRestart">Restart block</button>
+        </div>
+      </div>
+      <div class="panel" aria-labelledby="met-h">
+        <h2 id="met-h">Metronome</h2>
+        <div class="bpm-row">
+          <button type="button" class="btn ghost" id="eBpmDown" aria-label="Minus 5 BPM">−5</button>
+          <div id="eBpm" class="big" aria-live="polite">60</div>
+          <button type="button" class="btn ghost" id="eBpmUp" aria-label="Plus 5 BPM">+5</button>
+        </div>
+        <div class="leds" aria-hidden="true">
+          <div class="led" id="led0"></div>
+          <div class="led" id="led1"></div>
+          <div class="led" id="led2"></div>
+          <div class="led" id="led3"></div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="eMet">Start click</button>
+          <button type="button" class="btn led" id="eClean">Clean rep</button>
+          <button type="button" class="btn ghost" id="eMistake">Mistake or tension</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sched band" aria-labelledby="sched-h">
+  <div class="wrap">
+    <h2 id="sched-h">Today’s blocks</h2>
+    <p class="lede">Six blocks, thirty minutes. Stay with the click. Use Clean rep when a pass is truly clean; Mistake or tension when it isn’t.</p>
+    <div id="eBlocks"></div>
+  </div>
+</section>
+
+<section class="log band" aria-labelledby="log-h">
+  <div class="wrap">
+    <h2 id="log-h">Session log</h2>
+    <p class="lede">Save BPM per block, clean-rep counts, and today’s ear-training snapshot. Next time each block starts 5 BPM below its last saved tempo.</p>
+    <label for="eNote" class="visually-hidden">Session note</label>
+    <textarea id="eNote" placeholder="What felt solid? What needs another pass?"></textarea>
+    <div class="row">
+      <button type="button" class="btn" id="eSave">Save today’s session</button>
+      <button type="button" class="btn ghost" id="eClear">Clear history</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>BPM × cleans</th><th>Ear</th><th>Note</th></tr>
+        </thead>
+        <tbody id="eLogBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="foot band">
+  <div class="wrap">
+    <p>Slow enough to be accurate. Speed is a by-product of clean reps, not a goal of its own.</p>
+    <p>This routine is built on general motor-learning principles (blocked practice, tempo control, feedback), not a validated myelin protocol.</p>
+  </div>
+</footer>
+
+<section class="ear band" id="pitch" aria-labelledby="pitch-h">
+  <div class="wrap">
+    <h2 id="pitch-h">Pitch trainer</h2>
+    <p class="intro">Hear the key, then a mystery note or short phrase. Name each pitch by its scale step (1–7, Do–Ti). Use the fretboard map to see where those steps live under your fingers.</p>
+    <div class="grid2">
+      <div class="card">
+        <div id="eStatus"></div>
+        <div id="eLevels"></div>
+        <div class="opts">
+          <label>Key
+            <select id="eKey">
+              <option value="0">C</option>
+              <option value="1" selected>G</option>
+              <option value="2">D</option>
+              <option value="3">A</option>
+              <option value="4">E</option>
+              <option value="5">B</option>
+              <option value="6">F</option>
+              <option value="7">B♭</option>
+              <option value="8">E♭</option>
+              <option value="9">A♭</option>
+              <option value="10">D♭</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="eRand"> Random each question</label>
+          <label><input type="checkbox" id="eCue" checked> Play the key before every question</label>
+        </div>
+        <div class="mode">
+          <button type="button" class="btn on" id="eModeTap">Tap mode</button>
+          <button type="button" class="btn" id="eModeGuitar">Guitar mode</button>
+        </div>
+        <div id="ePrompt" class="big">Press New question</div>
+        <div id="eSlots"></div>
+        <div id="eStepsWrap">
+          <div id="eSteps"></div>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="eNew">New question (N)</button>
+          <button type="button" class="btn ghost" id="eReplay">Replay (R)</button>
+          <button type="button" class="btn ghost" id="eKeyBtn">Hear the key (K)</button>
+          <button type="button" class="btn ghost" id="eUndo" hidden>Undo</button>
+        </div>
+        <div class="acts" id="eGuitarActs" hidden>
+          <button type="button" class="btn led" id="eReveal" hidden>Reveal</button>
+          <button type="button" class="btn" id="eGot" hidden>I got it</button>
+          <button type="button" class="btn ghost" id="eMiss" hidden>I missed it</button>
+        </div>
+        <div id="eFb" class="fbk" aria-live="polite"></div>
+        <pre id="eTab" class="tab"></pre>
+        <div id="eStats"></div>
+      </div>
+      <div class="card">
+        <h3>Fretboard map</h3>
+        <p class="fb-help">Dots show notes in the current key. Tap any fret to hear it. After you answer, the question’s notes light yellow in play order.</p>
+        <div class="opts">
+          <label>Show
+            <select id="eLab">
+              <option value="deg" selected>Steps</option>
+              <option value="name">Note names</option>
+              <option value="none">Nothing</option>
+            </select>
+          </label>
+        </div>
+        <div class="fbwrap">
+          <div class="fb" id="eFb2" role="group" aria-label="Guitar fretboard"></div>
+        </div>
+        <p class="legend">Colour = scale step (1 red → 7 pink; octave matches 1). Answered notes glow yellow. High e string on top, as in tab.</p>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>Working out a real song</h3>
+      <div class="tips-grid">
+        <div class="tip">
+          <h4>1. Find home</h4>
+          <p>Hum the tonic until it feels stable. Everything else is a step away from that note.</p>
+        </div>
+        <div class="tip">
+          <h4>2. Take short bites</h4>
+          <p>Two or three notes at a time. Replay, sing, then play. Don’t swallow the whole phrase at once.</p>
+        </div>
+        <div class="tip">
+          <h4>3. Name the steps</h4>
+          <p>Say “1–3–5” or “Do–Mi–Sol” before you grab frets. The name is the map.</p>
+        </div>
+        <div class="tip">
+          <h4>4. Map it and check</h4>
+          <p>Find those steps on the fretboard, then compare with a recording. For minor-key songs, home is usually step 6, La.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+</style>
+<script>
+document.querySelectorAll('[data-theme-set]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const v=b.getAttribute('data-theme-set');
+    if(v)document.documentElement.setAttribute('data-theme',v);
+    else document.documentElement.removeAttribute('data-theme');
+  });
+});
+</script>
+<script src="audio.js"></script>
+<script src="trainer.js"></script>
+<script src="session.js"></script>
+</body>
+</html>
